@@ -1,37 +1,108 @@
 @use '../abstracts' as *;
 
 .enrollment {
-  padding-block: rem(32) rem(64);
+  padding-block: rem(28) rem(64);
 
   @include respond-to(desktop) {
-    padding-block: rem(48) rem(80);
+    padding-block: rem(40) rem(80);
   }
 
   &__container {
-    @include container();
+    @include container(rem(1140));
     @include flex(column, flex-start, stretch, rem(28));
+  }
+
+  &__topbar {
+    @include flex(column, space-between, flex-start, rem(14));
+    padding-bottom: rem(24);
+    border-bottom: 1px solid $color-border;
+
+    @include respond-to(tablet) {
+      @include flex(row, space-between, center, rem(20));
+    }
+  }
+
+  &__heading {
+    @include flex(column, flex-start, flex-start, rem(6));
+  }
+
+  &__eyebrow {
+    @include typography(12, 600, 1.3, $font-mono);
+    color: $color-primary;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    @include typography(24, 700, 1.2);
+    color: $color-text-primary;
+
+    @include respond-to(tablet) {
+      @include typography(28, 700, 1.2);
+    }
+  }
+
+  &__ssl-badge {
+    @include typography(12, 500, 1.3, $font-mono);
+    background-color: $color-bg-surface;
+    border: 1px solid $color-border-light;
+    border-radius: $radius-md;
+    padding: rem(10) rem(16);
+    color: $color-text-secondary;
   }
 
   &__layout {
     @include grid(1, rem(28));
 
     @include respond-to(desktop) {
-      grid-template-columns: minmax(0, 1fr) rem(380);
-      gap: rem(40);
+      grid-template-columns: 1.35fr 1fr;
+      gap: rem(32);
       align-items: start;
     }
   }
 }
 
-.payment-form {
+.payment-card {
   background-color: $color-bg-surface;
   border: 1px solid $color-border;
   border-radius: $radius-lg;
   padding: rem(24);
-  @include flex(column, flex-start, stretch, rem(20));
+  @include flex(column, flex-start, stretch, rem(24));
 
   @include respond-to(tablet) {
     padding: rem(32);
+  }
+
+  &__header {
+    @include flex(row, space-between, center, rem(12));
+    flex-wrap: wrap;
+  }
+
+  &__title {
+    @include typography(18, 600, 1.3);
+    color: $color-text-primary;
+  }
+
+  &__methods {
+    @include flex(row, flex-end, center, rem(6));
+  }
+
+  &__method {
+    @include typography(11, 600, 1, $font-mono);
+    background-color: $color-bg-elevated;
+    border: 1px solid $color-border-light;
+    border-radius: $radius-sm;
+    padding: rem(6) rem(8);
+    color: $color-text-secondary;
+  }
+}
+
+.payment-form {
+  @include flex(column, flex-start, stretch, rem(18));
+
+  &__input {
+    padding: rem(12) rem(14);
+    border-radius: $radius-md;
   }
 
   &__row {
@@ -39,6 +110,127 @@
 
     @include respond-to(tablet) {
       @include grid(2, rem(16));
+    }
+  }
+
+  &__terms {
+    margin-top: rem(4);
+    font-size: rem(13);
+  }
+
+  &__link {
+    color: $color-accent;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__submit {
+    width: 100%;
+    padding-block: rem(14);
+    margin-top: rem(6);
+    border-radius: $radius-md;
+    font-family: $font-mono;
+  }
+}
+
+.order-summary {
+  padding: rem(24);
+  gap: rem(20);
+
+  @include respond-to(tablet) {
+    padding: rem(32);
+  }
+
+  &__title {
+    @include typography(18, 600, 1.3);
+    color: $color-text-primary;
+    padding-bottom: rem(16);
+    border-bottom: 1px solid $color-border;
+  }
+
+  &__course {
+    @include flex(row, flex-start, center, rem(14));
+  }
+
+  &__thumb {
+    width: rem(76);
+    height: rem(56);
+    flex-shrink: 0;
+    border-radius: $radius-sm;
+    overflow: hidden;
+    background-color: $color-bg-elevated;
+    border: 1px solid $color-border-light;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__course-info {
+    @include flex(column, center, flex-start, rem(3));
+  }
+
+  &__cert {
+    @include typography(11, 600, 1.2, $font-mono);
+    color: $color-accent;
+    letter-spacing: 0.04em;
+  }
+
+  &__course-name {
+    @include typography(15, 600, 1.3);
+    color: $color-text-primary;
+  }
+
+  &__meta {
+    @include typography(12, 400, 1.4);
+    color: $color-text-muted;
+  }
+
+  &__breakdown {
+    @include flex(column, flex-start, stretch, rem(12));
+    padding-block: rem(18);
+    border-top: 1px solid $color-border;
+    border-bottom: 1px solid $color-border;
+  }
+
+  &__discount {
+    color: $color-discount;
+  }
+
+  &__row--total {
+    border-top: none;
+    padding-top: 0;
+    @include typography(15, 600, 1.3);
+    color: $color-text-primary;
+  }
+
+  &__total-price {
+    @include typography(20, 700, 1.2, $font-mono);
+    color: $color-primary;
+  }
+
+  &__benefits {
+    @include flex(column, flex-start, stretch, rem(10));
+    padding-top: rem(4);
+  }
+
+  &__benefit {
+    @include typography(13, 400, 1.4);
+    color: $color-text-secondary;
+    position: relative;
+    padding-left: rem(22);
+
+    &::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: $color-primary;
+      font-weight: 700;
     }
   }
 }

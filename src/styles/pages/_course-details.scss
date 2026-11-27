@@ -1,41 +1,104 @@
 @use '../abstracts' as *;
 
 .course-details {
-  padding-block: rem(32) rem(64);
+  padding-block: rem(28) rem(64);
 
   @include respond-to(desktop) {
-    padding-block: rem(48) rem(80);
+    padding-block: rem(40) rem(80);
   }
 
   &__container {
-    @include container();
+    @include container(rem(1140));
   }
 
   &__layout {
     @include grid(1, rem(28));
 
     @include respond-to(desktop) {
-      grid-template-columns: minmax(0, 1fr) rem(360);
+      grid-template-columns: minmax(0, 1.55fr) rem(340);
       gap: rem(40);
       align-items: start;
     }
   }
 
   &__main {
-    @include flex(column, flex-start, stretch, rem(32));
+    @include flex(column, flex-start, stretch, rem(28));
   }
 
   &__header {
     @include flex(column, flex-start, flex-start, rem(14));
-    padding-bottom: rem(24);
-    border-bottom: 1px solid $color-border;
   }
 
   &__meta {
-    @include flex(row, flex-start, center, rem(16));
+    @include flex(row, flex-start, center, rem(10));
     flex-wrap: wrap;
-    @include typography(13, 400, 1.4, $font-mono);
-    color: $color-text-muted;
+  }
+
+  &__level-text {
+    @include typography(12, 600, 1.2, $font-mono);
+    color: $color-text-secondary;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    @include typography(24, 700, 1.2);
+    color: $color-text-primary;
+
+    @include respond-to(tablet) {
+      @include typography(28, 700, 1.2);
+    }
+  }
+
+  &__description {
+    @include typography(15, 400, 1.6);
+    color: $color-text-secondary;
+    max-width: rem(660);
+  }
+
+  &__preview {
+    position: relative;
+    background-color: $color-bg-surface;
+    border: 1px solid $color-border;
+    border-radius: $radius-lg;
+    overflow: hidden;
+  }
+
+  &__picture {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__preview-badges {
+    @include flex(row, flex-start, center, rem(10));
+    flex-wrap: wrap;
+    padding: rem(12) rem(16);
+    background-color: $color-bg-surface;
+
+    @include respond-to(tablet) {
+      position: absolute;
+      left: rem(16);
+      bottom: rem(16);
+      padding: 0;
+      background-color: transparent;
+    }
+  }
+
+  &__pill {
+    @include typography(12, 500, 1.2, $font-mono);
+    background-color: rgba($color-bg-main, 0.88);
+    backdrop-filter: blur(rem(8));
+    border: 1px solid $color-border-light;
+    border-radius: $radius-sm;
+    padding: rem(8) rem(12);
+    color: $color-text-primary;
   }
 
   &__sidebar {
@@ -51,36 +114,58 @@
   border: 1px solid $color-border;
   border-radius: $radius-lg;
   padding: rem(24);
-  @include flex(column, flex-start, stretch, rem(16));
+  @include flex(column, flex-start, stretch, rem(20));
+
+  @include respond-to(tablet) {
+    padding: rem(28);
+  }
+
+  &__title {
+    @include typography(16, 600, 1.3);
+    color: $color-text-primary;
+  }
 
   &__list {
-    @include grid(1, rem(12));
+    @include grid(1, rem(16));
 
     @include respond-to(tablet) {
-      @include grid(2, rem(14));
+      @include grid(2, rem(20));
     }
   }
 
   &__item {
-    @include typography(14, 400, 1.5);
+    @include typography(13, 400, 1.55);
     color: $color-text-secondary;
-    padding-left: rem(20);
+    padding-left: rem(28);
     position: relative;
 
     &::before {
       content: '✓';
       position: absolute;
       left: 0;
-      color: $color-success;
+      top: rem(2);
+      width: rem(18);
+      height: rem(18);
+      border-radius: 50%;
+      background-color: color-mix-tone($color-primary, $color-bg-elevated, 20%);
+      color: $color-primary;
+      font-size: rem(11);
       font-weight: 700;
+      @include flex(row, center, center);
     }
   }
 }
 
 .curriculum {
-  @include flex(column, flex-start, stretch, rem(14));
+  @include flex(column, flex-start, stretch, rem(12));
 
-  details {
+  &__title {
+    @include typography(16, 600, 1.3);
+    color: $color-text-primary;
+    margin-bottom: rem(4);
+  }
+
+  &__item {
     background-color: $color-bg-surface;
     border: 1px solid $color-border;
     border-radius: $radius-md;
@@ -92,13 +177,12 @@
     }
   }
 
-  summary {
-    @include flex(row, space-between, center, rem(12));
-    @include typography(15, 600, 1.4);
+  &__summary {
+    @include flex(row, flex-start, center, rem(14));
+    @include typography(14, 500, 1.4);
     padding: rem(16) rem(20);
     cursor: pointer;
     color: $color-text-primary;
-    background-color: $color-bg-elevated;
     list-style: none;
 
     &::-webkit-details-marker {
@@ -106,19 +190,97 @@
     }
 
     &::after {
-      content: '+';
-      font-family: $font-mono;
-      color: $color-primary;
-      font-size: rem(18);
+      content: '⌄';
+      margin-left: auto;
+      font-size: rem(16);
+      color: $color-text-secondary;
+      transition: transform $transition-base;
     }
   }
 
-  details[open] summary::after {
-    content: '−';
+  &__item[open] &__summary::after {
+    transform: rotate(180deg);
   }
 
-  ul,
-  p {
-    padding: rem(16) rem(20);
+  &__num {
+    @include typography(13, 600, 1, $font-mono);
+    color: $color-accent;
+  }
+
+  &__content {
+    padding: 0 rem(20) rem(16) rem(46);
+
+    p {
+      @include typography(13, 400, 1.5);
+      color: $color-text-secondary;
+    }
+  }
+}
+
+.tuition-card {
+  padding: rem(24);
+  gap: rem(20);
+
+  @include respond-to(tablet) {
+    padding: rem(28);
+  }
+
+  &__header {
+    @include flex(row, space-between, baseline, rem(12));
+    padding-bottom: rem(16);
+    border-bottom: 1px solid $color-border;
+  }
+
+  &__label {
+    @include typography(12, 600, 1.2, $font-mono);
+    color: $color-text-secondary;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  &__price-wrap {
+    @include flex(row, flex-end, baseline, rem(6));
+  }
+
+  &__amount {
+    @include typography(22, 700, 1.1, $font-mono);
+    color: $color-primary;
+  }
+
+  &__currency {
+    @include typography(12, 500, 1.1, $font-mono);
+    color: $color-text-muted;
+  }
+
+  &__list {
+    @include flex(column, flex-start, stretch, rem(14));
+    padding-block: rem(4);
+    border: none;
+  }
+
+  &__item {
+    @include flex(row, space-between, center, rem(12));
+    @include typography(13, 400, 1.4);
+    color: $color-text-secondary;
+
+    &::after {
+      content: '✓';
+      color: $color-primary;
+      font-weight: 700;
+      font-size: rem(13);
+    }
+  }
+
+  &__button {
+    width: 100%;
+    padding-block: rem(13);
+    border-radius: $radius-md;
+    font-family: $font-mono;
+  }
+
+  &__guarantee {
+    @include typography(12, 400, 1.4, $font-mono);
+    color: $color-text-muted;
+    text-align: center;
   }
 }

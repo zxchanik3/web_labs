@@ -4,25 +4,54 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: rgba($color-bg-main, 0.9);
+  background-color: rgba($color-bg-main, 0.92);
   backdrop-filter: blur(rem(12));
   border-bottom: 1px solid $color-border;
   padding-block: rem(14);
 
   &__container {
-    @include container();
+    @include container(rem(1200));
     @include flex(row, space-between, center, rem(12));
     flex-wrap: wrap;
+
+    @include respond-to(tablet) {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: rem(16);
+    }
   }
 
   &__logo {
-    @include typography(16, 700, 1.2, $font-mono);
+    @include flex(row, flex-start, center, rem(10));
+    justify-self: start;
     color: $color-text-primary;
-    letter-spacing: 0.04em;
 
-    &:hover {
-      color: $color-primary;
+    &:hover .header__logo-badge {
+      border-color: $color-primary;
+      background-color: color-mix-tone($color-primary, $color-bg-elevated, 20%);
     }
+  }
+
+  &__logo-badge {
+    @include flex(row, center, center);
+    @include typography(12, 700, 1, $font-mono);
+    width: rem(30);
+    height: rem(30);
+    border-radius: $radius-sm;
+    background-color: $color-bg-elevated;
+    border: 1px solid $color-border-light;
+    color: $color-primary;
+    transition: border-color $transition-base, background-color $transition-base;
+  }
+
+  &__logo-text {
+    @include typography(16, 700, 1.2, $font-mono);
+    letter-spacing: -0.02em;
+  }
+
+  &__logo-accent {
+    color: $color-primary;
   }
 
   &__nav {
@@ -32,15 +61,15 @@
     @include respond-to(tablet) {
       order: 0;
       width: auto;
+      justify-self: center;
     }
   }
 
   &__list {
-    @include flex(row, center, center, rem(16));
-    flex-wrap: wrap;
+    @include flex(row, center, center, rem(24));
 
-    @include respond-to(desktop) {
-      gap: rem(28);
+    @include respond-to(tablet) {
+      gap: rem(32);
     }
   }
 
@@ -57,6 +86,7 @@
 
   &__actions {
     @include flex(row, flex-end, center, rem(10));
+    justify-self: end;
   }
 
   &__signin {
@@ -64,7 +94,7 @@
     @include typography(13, 600, 1);
     background-color: $color-primary;
     color: $color-text-dark;
-    padding: rem(10) rem(16);
+    padding: rem(10) rem(18);
     border-radius: $radius-sm;
     transition: background-color $transition-base, transform $transition-base;
 
@@ -82,11 +112,10 @@
     border: 1px solid $color-border-light;
     border-radius: $radius-sm;
     color: $color-primary;
-    transition: border-color $transition-base, background-color $transition-base;
+    transition: border-color $transition-base;
 
     &:hover {
       border-color: $color-primary;
-      background-color: color-mix-tone($color-bg-elevated, $color-primary, 85%);
     }
   }
 }

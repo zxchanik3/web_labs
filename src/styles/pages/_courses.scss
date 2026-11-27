@@ -1,63 +1,112 @@
 @use '../abstracts' as *;
 
 .catalog {
-  padding-block: rem(32) rem(56);
+  padding-block: rem(28) rem(64);
+  background: radial-gradient(
+    circle at 18% 0%,
+    color-mix-tone($color-primary, $color-bg-main, 9%) 0%,
+    $color-bg-main 55%
+  );
 
   @include respond-to(desktop) {
-    padding-block: rem(48) rem(80);
+    padding-block: rem(40) rem(80);
   }
 
   &__container {
-    @include container();
+    @include container(rem(1200));
     @include flex(column, flex-start, stretch, rem(28));
+  }
+
+  &__topbar {
+    @include flex(column, space-between, flex-start, rem(16));
+
+    @include respond-to(tablet) {
+      @include flex(row, space-between, flex-end, rem(20));
+    }
+  }
+
+  &__heading {
+    @include flex(column, flex-start, flex-start, rem(6));
+  }
+
+  &__eyebrow {
+    @include typography(11, 600, 1.2, $font-mono);
+    color: $color-primary;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    @include typography(20, 600, 1.2);
+    color: $color-text-primary;
+
+    @include respond-to(tablet) {
+      @include typography(22, 600, 1.2);
+    }
+  }
+
+  &__search {
+    position: relative;
+    width: 100%;
+
+    @include respond-to(tablet) {
+      width: rem(280);
+    }
+  }
+
+  &__search-icon {
+    position: absolute;
+    left: rem(14);
+    top: 50%;
+    transform: translateY(-50%);
+    color: $color-text-muted;
+    pointer-events: none;
+  }
+
+  &__search-input {
+    padding-left: rem(38);
+    background-color: $color-bg-surface;
+    border-color: $color-border;
+    border-radius: $radius-md;
   }
 
   &__layout {
     @include grid(1, rem(24));
 
     @include respond-to(desktop) {
-      grid-template-columns: rem(280) minmax(0, 1fr);
-      gap: rem(32);
+      grid-template-columns: rem(230) minmax(0, 1fr);
+      gap: rem(28);
       align-items: start;
     }
   }
 
   &__sidebar {
-    @include flex(column, flex-start, stretch, rem(20));
     background-color: $color-bg-surface;
     border: 1px solid $color-border;
     border-radius: $radius-lg;
     padding: rem(20);
   }
 
-  &__main {
-    @include flex(column, flex-start, stretch, rem(24));
-  }
-
-  &__toolbar {
-    @include flex(column, space-between, stretch, rem(12));
-
-    @include respond-to(tablet) {
-      @include flex(row, space-between, center, rem(16));
-    }
+  &__filters {
+    @include flex(column, flex-start, stretch, rem(20));
   }
 
   &__grid {
     @include grid(1, rem(20));
 
     @include respond-to(tablet) {
-      @include grid(2, rem(24));
+      @include grid(2, rem(22));
     }
 
     @include respond-to(desktop) {
-      @include grid(3, rem(24));
+      @include grid(3, rem(22));
     }
   }
 }
 
 .filter-group {
-  @include flex(column, flex-start, stretch, rem(10));
-  padding-bottom: rem(16);
+  @include flex(column, flex-start, stretch, rem(12));
+  padding-bottom: rem(20);
   border-bottom: 1px solid $color-border;
 
   &:last-child {
@@ -65,10 +114,47 @@
     border-bottom: none;
   }
 
+  &__header {
+    @include flex(row, space-between, center, rem(8));
+  }
+
   &__title {
-    @include typography(13, 600, 1.3, $font-mono);
+    @include typography(12, 600, 1.3, $font-mono);
     color: $color-text-primary;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+  }
+
+  &__reset {
+    @include typography(12, 500, 1.3, $font-mono);
+    color: $color-primary;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.filter-tags {
+  @include flex(row, flex-start, center, rem(8));
+  flex-wrap: wrap;
+}
+
+.filter-tag {
+  span {
+    @include typography(12, 500, 1.2, $font-mono);
+    display: inline-block;
+    padding: rem(6) rem(10);
+    background-color: $color-bg-elevated;
+    border: 1px solid $color-border-light;
+    border-radius: $radius-sm;
+    color: $color-text-secondary;
+    cursor: pointer;
+    transition: border-color $transition-base, color $transition-base, background-color $transition-base;
+  }
+
+  &:hover span,
+  input:checked + span {
+    border-color: $color-primary;
+    color: $color-primary;
+    background-color: color-mix-tone($color-primary, $color-bg-elevated, 15%);
   }
 }

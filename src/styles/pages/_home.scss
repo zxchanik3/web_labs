@@ -19,6 +19,13 @@
     text-align: center;
   }
 
+  &__eyebrow {
+    @include typography(12, 600, 1.2, $font-mono);
+    color: $color-primary;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
   &__title {
     max-width: rem(780);
     color: $color-text-primary;
@@ -36,22 +43,41 @@
 
 .categories,
 .popular {
-  padding-block: rem(40);
+  padding-block: rem(36);
 
   @include respond-to(desktop) {
-    padding-block: rem(64);
+    padding-block: rem(52);
   }
 
   &__container {
-    @include container();
-    @include flex(column, flex-start, stretch, rem(28));
+    @include container(rem(1200));
+    @include flex(column, flex-start, stretch, rem(24));
   }
 
   &__header {
-    @include flex(column, space-between, flex-start, rem(12));
+    @include flex(row, space-between, center, rem(16));
+    flex-wrap: wrap;
+  }
 
-    @include respond-to(tablet) {
-      @include flex(row, space-between, flex-end, rem(16));
+  &__title {
+    @include typography(18, 600, 1.3);
+    color: $color-text-primary;
+  }
+
+  &__count {
+    @include typography(11, 500, 1.2, $font-mono);
+    color: $color-text-muted;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  &__all-link {
+    @include typography(12, 500, 1.2, $font-mono);
+    color: $color-primary;
+
+    &:hover {
+      color: $color-primary-hover;
+      text-decoration: underline;
     }
   }
 }
@@ -64,7 +90,7 @@
   }
 
   @include respond-to(desktop) {
-    @include grid(4, rem(24));
+    @include grid(4, rem(20));
   }
 }
 
@@ -78,4 +104,15 @@
   @include respond-to(desktop) {
     @include grid(3, rem(24));
   }
+}
+
+.category-card__icon {
+  @include flex(row, center, center);
+  width: rem(36);
+  height: rem(36);
+  border-radius: $radius-md;
+  background-color: $color-bg-elevated;
+  border: 1px solid $color-border-light;
+  color: $color-primary;
+  margin-bottom: rem(4);
 }
