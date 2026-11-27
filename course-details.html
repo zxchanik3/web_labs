@@ -7,162 +7,176 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" crossorigin href="./assets/main-DellRl0I.css">
+  <link rel="stylesheet" crossorigin href="./assets/main-_evSwKGQ.css">
 </head>
 <body>
-
   <header class="header">
   <div class="header__container">
+    <a href="index.html" class="header__logo" aria-label="TechSkill Home">
+      <span class="header__logo-badge" aria-hidden="true">TS</span>
+      <span class="header__logo-text">Tech<span class="header__logo-accent">Skill</span></span>
+    </a>
+
     <nav class="header__nav" aria-label="Main Navigation">
-      <ul class="header__menu">
+      <ul class="header__list">
         <li class="header__item">
-          <a href="index.html" class="header__link header__link--active" data-i18n="nav.home">Home</a>
+          <a href="index.html" class="header__link" data-i18n="nav.home">Home</a>
         </li>
         <li class="header__item">
           <a href="courses.html" class="header__link" data-i18n="nav.courses">Courses</a>
-        </li>
-        <li class="header__item">
-          <a href="#" class="header__link" data-i18n="nav.contact">Contact</a>
         </li>
       </ul>
     </nav>
 
     <div class="header__actions">
-      <a href="#" class="header__button header__button--signin" data-i18n="nav.signin">Sign In</a>
-      <button type="button" class="header__profile" aria-label="User Profile">
-        <span class="header__profile-icon">&#128100;</span>
-      </button>
+      <a href="enrollment.html" class="header__signin" data-i18n="nav.signin">Sign In</a>
+      <a href="enrollment.html" class="header__profile" aria-label="User Profile">
+        <span aria-hidden="true">&#128100;</span>
+      </a>
     </div>
   </div>
 </header>
 
-  <main class="main">
-    <article class="course-details" itemscope itemtype="https://schema.org/Course">
-      <div class="course-details__container">
-        
-        <!-- Left Content Area -->
+  <main class="main course-details">
+    <div class="course-details__container">
+      <div class="course-details__layout" itemscope itemtype="https://schema.org/Course">
+        <!-- Left Column -->
         <div class="course-details__main">
-          
-          <!-- Breadcrumbs & Badges -->
-          <div class="course-details__badges">
-            <span class="badge badge--track">FRONTEND TRACK</span>
-            <span class="badge badge--level">INTERMEDIATE LEVEL</span>
-          </div>
+          <header class="course-details__header">
+            <div class="course-details__meta">
+              <span class="badge" data-i18n="course.track">FRONTEND TRACK</span>
+              <span class="course-details__level-text" data-i18n="course.levelLabel">/ INTERMEDIATE LEVEL</span>
+            </div>
 
-          <!-- Course Header -->
-          <h1 class="course-details__title" itemprop="name">Frontend Web Development</h1>
-          <p class="course-details__description" itemprop="description">
-            Master modern frontend engineering from the ground up. Build lightning-fast web applications with clean architecture, semantic HTML, robust JavaScript, and production-ready React components.
-          </p>
+            <h1 class="course-details__title" itemprop="name" data-i18n="course.title">
+              Frontend Web Development
+            </h1>
 
-          <!-- Course Hero Banner / Media Preview -->
-          <figure class="course-details__media">
+            <p class="course-details__description" itemprop="description" data-i18n="course.description">
+              Master modern frontend engineering from the ground up. Build lightning-fast web applications with clean architecture, semantic HTML, robust JavaScript, and production-ready React components.
+            </p>
+
+            <span class="u-sr-only" itemprop="provider" itemscope itemtype="https://schema.org/Person">
+              <span itemprop="name">Elena Petrova</span>
+            </span>
+          </header>
+
+          <!-- Course Preview Banner -->
+          <figure class="course-details__preview">
             <picture class="course-details__picture">
-              <source srcset="https://placehold.co/800x400/0b1326/adc6ff.webp?text=Advanced+JavaScript+Mastering+Performance" type="image/webp">
-              <img src="https://placehold.co/800x400/0b1326/adc6ff.jpg" alt="Advanced JavaScript Algorithms course preview" class="course-details__img" itemprop="image" loading="eager">
+              <source
+                srcset="https://placehold.co/800x420/0e1526/b8c7fa.webp?text=TechSkill+-+Course+Details"
+                type="image/webp"
+              >
+              <img
+                src="https://placehold.co/800x420/0e1526/b8c7fa.png?text=TechSkill+-+Course+Details"
+                alt="Frontend Web Development code preview"
+                class="course-details__img"
+                itemprop="image"
+              >
             </picture>
-            <figcaption class="course-details__meta">
-              <span class="meta-item"><time datetime="PT42H">42 Hours Total</time></span>
-              <span class="meta-item">Intermediate</span>
+
+            <figcaption class="course-details__preview-badges">
+              <span class="course-details__pill">
+                <time datetime="PT42H" data-i18n="course.duration">&#9201; 42 Hours Total</time>
+              </span>
+              <span class="course-details__pill" data-i18n="course.level">
+                &#128246; Intermediate
+              </span>
             </figcaption>
           </figure>
 
-          <!-- What You Will Learn Section -->
+          <!-- What You Will Learn -->
           <section class="learning-outcomes" aria-labelledby="outcomes-heading">
-            <h2 id="outcomes-heading" class="learning-outcomes__title" data-i18n="details.outcomes_title">What you will learn</h2>
+            <h2 id="outcomes-heading" class="learning-outcomes__title" data-i18n="course.outcomesTitle">
+              What you will learn
+            </h2>
+
             <ul class="learning-outcomes__list">
-              <li class="learning-outcomes__item">
-                <span class="learning-outcomes__icon" aria-hidden="true">&#10003;</span>
-                <p>Semantic HTML5 architecture and accessible CSS layout systems (Flexbox & Grid).</p>
+              <li class="learning-outcomes__item" data-i18n="course.outcome1">
+                Semantic HTML5 architecture and accessible CSS layout systems (Flexbox &amp; Grid).
               </li>
-              <li class="learning-outcomes__item">
-                <span class="learning-outcomes__icon" aria-hidden="true">&#10003;</span>
-                <p>Advanced asynchronous JavaScript, closures, and modern DOM manipulation techniques.</p>
+              <li class="learning-outcomes__item" data-i18n="course.outcome2">
+                Advanced asynchronous JavaScript, closures, and modern DOM manipulation techniques.
               </li>
-              <li class="learning-outcomes__item">
-                <span class="learning-outcomes__icon" aria-hidden="true">&#10003;</span>
-                <p>Component-driven development with React, state management, and custom hooks.</p>
+              <li class="learning-outcomes__item" data-i18n="course.outcome3">
+                Component-driven development with React, state management, and custom hooks.
               </li>
-              <li class="learning-outcomes__item">
-                <span class="learning-outcomes__icon" aria-hidden="true">&#10003;</span>
-                <p>Performance optimization, testing suites, and automated CI/CD deployment pipelines.</p>
+              <li class="learning-outcomes__item" data-i18n="course.outcome4">
+                Performance optimization, testing suites, and automated CI/CD deployment pipelines.
               </li>
             </ul>
           </section>
 
-          <!-- Curriculum Outline Section -->
+          <!-- Curriculum Outline -->
           <section class="curriculum" aria-labelledby="curriculum-heading">
-            <h2 id="curriculum-heading" class="curriculum__title" data-i18n="details.curriculum_title">Curriculum Outline</h2>
-            
-            <div class="curriculum__accordion">
-              <details class="curriculum__item" open>
-                <summary class="curriculum__summary">
-                  <span class="curriculum__num">01</span>
-                  <span class="curriculum__lesson-title">Lesson 1: Introduction to HTML & CSS</span>
-                </summary>
-                <div class="curriculum__content">
-                  <p>Learn semantic tags, accessibility standards (ARIA), and CSS layout fundamentals.</p>
-                </div>
-              </details>
+            <h2 id="curriculum-heading" class="curriculum__title" data-i18n="course.curriculumTitle">
+              Curriculum Outline
+            </h2>
 
-              <details class="curriculum__item">
-                <summary class="curriculum__summary">
-                  <span class="curriculum__num">02</span>
-                  <span class="curriculum__lesson-title">Lesson 2: Advanced JavaScript & DOM</span>
-                </summary>
-                <div class="curriculum__content">
-                  <p>Master Event Loop, Promises, Async/Await, and efficient DOM manipulations.</p>
-                </div>
-              </details>
+            <details class="curriculum__item">
+              <summary class="curriculum__summary">
+                <span class="curriculum__num">01</span>
+                <span class="curriculum__lesson-title" data-i18n="course.lesson1">Lesson 1: Introduction to HTML &amp; CSS</span>
+              </summary>
+              <div class="curriculum__content">
+                <p data-i18n="course.lesson1Desc">Semantic document structure, ARIA landmarks, modern CSS variables, Flexbox, and responsive Grid layouts.</p>
+              </div>
+            </details>
 
-              <details class="curriculum__item">
-                <summary class="curriculum__summary">
-                  <span class="curriculum__num">03</span>
-                  <span class="curriculum__lesson-title">Lesson 3: Modern React Frameworks</span>
-                </summary>
-                <div class="curriculum__content">
-                  <p>Build scalable single-page applications using React state, props, and custom hooks.</p>
-                </div>
-              </details>
-            </div>
+            <details class="curriculum__item">
+              <summary class="curriculum__summary">
+                <span class="curriculum__num">02</span>
+                <span class="curriculum__lesson-title" data-i18n="course.lesson2">Lesson 2: Advanced JavaScript &amp; DOM</span>
+              </summary>
+              <div class="curriculum__content">
+                <p data-i18n="course.lesson2Desc">ES modules, event loop, Promises, async/await, Fetch API integration, and clean state management.</p>
+              </div>
+            </details>
+
+            <details class="curriculum__item">
+              <summary class="curriculum__summary">
+                <span class="curriculum__num">03</span>
+                <span class="curriculum__lesson-title" data-i18n="course.lesson3">Lesson 3: Modern React Frameworks</span>
+              </summary>
+              <div class="curriculum__content">
+                <p data-i18n="course.lesson3Desc">Component composition, custom hooks, routing, performance profiling, and production deployment.</p>
+              </div>
+            </details>
           </section>
-
         </div>
 
-        <!-- Right Tuition Sidebar -->
-        <aside class="course-details__sidebar" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-          <div class="tuition-card">
+        <!-- Right Column: Sticky Tuition Card -->
+        <aside class="course-details__sidebar" aria-label="Course tuition and enrollment">
+          <div class="tuition-card" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+            <meta itemprop="price" content="49">
+            <meta itemprop="priceCurrency" content="USD">
+
             <div class="tuition-card__header">
-              <span class="tuition-card__label" data-i18n="tuition.title">TUITION</span>
-              <span class="tuition-card__price">
-                <meta itemprop="price" content="49">
-                <meta itemprop="priceCurrency" content="USD">
-                $49 <span class="tuition-card__currency">USD</span>
-              </span>
+              <span class="tuition-card__label" data-i18n="tuition.label">TUITION</span>
+              <div class="tuition-card__price-wrap">
+                <span class="tuition-card__amount">$49</span>
+                <span class="tuition-card__currency">USD</span>
+              </div>
             </div>
 
-            <ul class="tuition-card__features">
-              <li class="tuition-card__feature">
-                <span>Full lifetime access</span>
-                <span class="tuition-card__check" aria-hidden="true">&#10003;</span>
-              </li>
-              <li class="tuition-card__feature">
-                <span>Certificate of completion</span>
-                <span class="tuition-card__check" aria-hidden="true">&#10003;</span>
-              </li>
-              <li class="tuition-card__feature">
-                <span>Downloadable resources</span>
-                <span class="tuition-card__check" aria-hidden="true">&#10003;</span>
-              </li>
+            <ul class="tuition-card__list">
+              <li class="tuition-card__item" data-i18n="tuition.benefit1">Full lifetime access</li>
+              <li class="tuition-card__item" data-i18n="tuition.benefit2">Certificate of completion</li>
+              <li class="tuition-card__item" data-i18n="tuition.benefit3">Downloadable resources</li>
             </ul>
 
-            <a href="enrollment.html" class="tuition-card__button" data-i18n="tuition.enroll">Enroll Now</a>
-            <p class="tuition-card__guarantee" data-i18n="tuition.guarantee">30-Day Money-Back Guarantee</p>
+            <a href="enrollment.html" class="tuition-card__button" data-i18n="tuition.enroll">
+              Enroll Now
+            </a>
+
+            <p class="tuition-card__guarantee" data-i18n="tuition.guarantee">
+              30-Day Money-Back Guarantee
+            </p>
           </div>
         </aside>
-
       </div>
-    </article>
+    </div>
   </main>
 
   <footer class="footer">
@@ -175,6 +189,5 @@
     </nav>
   </div>
 </footer>
-
 </body>
 </html>
