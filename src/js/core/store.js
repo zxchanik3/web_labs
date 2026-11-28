@@ -1,15 +1,32 @@
 export class Store {
-  constructor(initial = {}) {
-    this.state = initial;
-    this.subs = new Set();
+  constructor(initialState = {}) {
+    this.state = { ...initialState };
+    this.listeners = new Set();
   }
-  get() { return this.state; }
-  set(patch) {
-    this.state = { ...this.state, ...patch };
-    this.subs.forEach(fn => fn(this.state));
+
+  get() {
+    return { ...this.state };
   }
-  subscribe(fn) {
-    this.subs.add(fn);
-    return () => this.subs.delete(fn);
+
+  set(partialState) {
+    this.state = {
+      ...this.state,
+      ...partialState
+    };
+    this.notify();
+  }
+
+  subscribe(listener) {
+    this.listeners.add(listener);
+    return () => {
+      this.listeners.delete(listener);
+    };
+  }
+
+  notify() {
+    const snapshot = this.get();
+    this.listeners.forEach((listener) => {
+      listener(snapshot);
+    });
   }
 }

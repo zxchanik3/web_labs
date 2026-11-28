@@ -1,50 +1,49 @@
-import "../styles/main.scss";
-import { Store } from "./core/store.js";
-import { api } from "./api/http.js";
-import { endpoints } from "./api/endpoints.js";
+import '../styles/main.scss';
+import { HomePage } from './pages/HomePage.js';
+import { CoursesPage } from './pages/CoursesPage.js';
+import { CourseDetailsPage } from './pages/CourseDetailsPage.js';
+import { EnrollmentPage } from './pages/EnrollmentPage.js';
 
-const store = new Store({ items: [], loading: false, error: null });
+function highlightActiveNav() {
+  const currentFile = window.location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.header__link').forEach((link) => {
+    const href = link.getAttribute('href') || '';
+    const isMatch =
+      href === currentFile ||
+      (currentFile === '' && href === 'index.html');
+    link.classList.toggle('header__link--active', isMatch);
+  });
+}
 
-async function loadItems() {
-  store.set({ loading: true });
-  try {
-    const res = await api.get(endpoints.items);
-    store.set({ items: res.data, loading: false, error: null });
-  } catch (err) {
-    store.set({ error: err.message, loading: false });
+function bootstrap() {
+  highlightActiveNav();
+
+  if (document.getElementById('catalog-grid')) {
+    const coursesPage = new CoursesPage();
+    coursesPage.init();
+    return;
+  }
+
+  if (document.querySelector('.course-details__container')) {
+    const detailsPage = new CourseDetailsPage();
+    detailsPage.init();
+    return;
+  }
+
+  if (document.getElementById('enrollment-form')) {
+    const enrollmentPage = new EnrollmentPage();
+    enrollmentPage.init();
+    return;
+  }
+
+  if (document.querySelector('.popular__grid') || document.querySelector('.categories__grid')) {
+    const homePage = new HomePage();
+    homePage.init();
   }
 }
 
-function render() {
-  const root = document.getElementById("app");
-  const { items, loading, error } = store.get();
-  root.innerHTML = "";
-  const section = document.createElement("section");
-  section.className = "home";
-  const h1 = document.createElement("h1");
-  h1.className = "home__title";
-  h1.textContent = "Starter List";
-  section.appendChild(h1);
-
-  if (loading) {
-    section.append("Loading...");
-  } else if (error) {
-    section.append("Error: " + error);
-  } else {
-    const grid = document.createElement("div");
-    grid.className = "home__grid";
-    items.forEach(item => {
-      const card = document.createElement("article");
-      card.className = "card";
-      card.innerHTML = `<h3>${item.title}</h3><p>Category: ${item.category}</p><p>Price: ${item.price}</p>`;
-      grid.appendChild(card);
-    });
-    section.appendChild(grid);
-  }
-
-  root.appendChild(section);
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', bootstrap);
+} else {
+  bootstrap();
 }
-
-store.subscribe(render);
-render();
-loadItems();

@@ -1,24 +1,19 @@
 # TechSkill — Online IT Courses Catalog
 
-Веб-застосунок каталогу онлайн-курсів (Варіант №5), реалізований у межах курсу «Веб-технології та веб-дизайн».
+Interactive multi-page web application built with **Vite**, **SCSS (7-1 architecture + BEM)**, and **Modular Vanilla JavaScript** backed by **json-server**.
 
-## Функціонал сторінок
-- **Home (`index.html`)** — головний банер, огляд освітніх напрямів та популярні курси.
-- **Courses (`courses.html`)** — повний каталог курсів із панеллю фільтрів за категоріями та рівнем складності, а також пошуком.
-- **Course Details (`course-details.html`)** — детальна інформація про курс, результати навчання, інтерактивна програма курсу (`<details>/<summary>`) та блок вартості.
-- **Enrollment (`enrollment.html`)** — форма реєстрації та оплати з підсумком замовлення.
+## Pages
+1. **Home (`index.html`)** — Hero overview, dynamic course categories (`#/list?category=...`), and top-rated courses loaded from API.
+2. **Courses Catalog (`courses.html`)** — Live debounced search, level & tech stack filters, sorting (rating, price, duration), pagination, hash routing (`#/list`), and optimistic favorite toggles.
+3. **Course Details (`course-details.html`)** — Dynamic syllabus, learning outcomes, instructor metadata, student reviews, and optimistic favorites (`#/item/:id`).
+4. **Enrollment (`enrollment.html`)** — Interactive checkout with `FormValidator` (`required`, `pattern`, `min`, `maxlength`), `localStorage` draft & order history persistence, and `POST` submission to `json-server`.
 
-## Архітектура стилів (SCSS 7-1 + БЕМ)
-Усі стилі організовано за методологією **БЕМ** та патерном **7-1** у директорії `src/styles/`:
-- `abstracts/` — дизайн-токени кольорів, шрифтів і брейкпоінтів (`_variables.scss`), кастомні функції `rem()` та `color-mix-tone()` (`_functions.scss`), міксини для флексу, гріда, контейнера, типографіки та 12-колонкової сітки з gutters (`_mixins.scss`).
-- `vendors/` — нормалізація базових стилів браузерів (`_normalize.scss`).
-- `base/` — скидання відступів (`_reset.scss`), адаптивна типографіка (`_typography.scss`), система анімацій `appear`, `fade`, `slide` (`_animations.scss`), utility-класи (`_utilities.scss`) та правила для друку (`_print.scss`).
-- `layout/` — 12-колонкова сітка та контейнер (`_grid.scss`), шапка (`_header.scss`) і підвал (`_footer.scss`).
-- `components/` — кнопки (`_buttons.scss`), бейджі (`_badges.scss`), картки (`_cards.scss`) та елементи форм (`_forms.scss`).
-- `pages/` — адаптивні сітки та специфічні стилі для кожної з 4 сторінок під брейкпоінти `360px`, `768px` та `1280px`.
-- `themes/` — налаштування темної теми та CSS-змінних (`_dark.scss`).
-
-## Запуск та збірка
-- `npm run dev:vite` — запуск локального сервера розробки.
-- `npm run build` — збірка проєкту в папку `dist/`.
-- `npm run deploy` — публікація зібраної версії на GitHub Pages.
+## JavaScript & API Architecture (`src/js/`)
+- `api/http.js` — `HttpClient` class wrapping `axios` with in-memory + `localStorage` TTL caching (`60s`) for `GET` requests and automatic cache invalidation on mutations.
+- `api/endpoints.js` — Centralized REST API endpoint configuration (`http://localhost:5174`).
+- `services/CourseService.js` — Data enrichment (`courses` + `instructors` + `categories`), filtering, sorting, pagination, and `PATCH` favorite updates.
+- `services/EnrollmentService.js` — Draft autosave, local order history, and `POST /t5_enrollments` submission.
+- `core/HashRouter.js` — Dependency-free hash router (`#/list`, `#/item/:id`) with URL query synchronization.
+- `core/FormValidator.js` — Reusable HTML5 & regex constraint validation engine.
+- `core/store.js` & `core/utils.js` — Reactive state store, `dayjs` date formatting, XSS HTML escaping, and debounce helper.
+- `components/ListView.js` & `components/Paginator.js` — Modular DOM rendering components with loading, error/retry, empty, and optimistic UI states.

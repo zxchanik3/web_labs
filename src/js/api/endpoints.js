@@ -1,5 +1,9 @@
+export const API_BASE_URL = 'http://localhost:5174';
+
 export const endpoints = {
-  items: "/test/items",
-  categories: "/test/categories",
-  reviews: "/test/reviews"
+  courses: '/t5_courses',
+  categories: '/t5_categories',
+  instructors: '/t5_instructors',
+  reviews: '/t5_reviews',
+  enrollments: '/t5_enrollments'
 };

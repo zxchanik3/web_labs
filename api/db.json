@@ -1,584 +1,474 @@
 {
-  "test_items": [
+  "t5_categories": [
     {
       "id": 1,
-      "title": "TestTitle1",
-      "category": "Test category",
-      "price": 1000
+      "slug": "web-dev",
+      "name": "Web Dev",
+      "description": "Frontend, Backend & Fullstack systems architecture."
     },
     {
       "id": 2,
-      "title": "TestTitle2",
-      "category": "Test category",
-      "price": 2000
+      "slug": "data-science",
+      "name": "Data Science",
+      "description": "Machine learning, python analytics & neural networks."
     },
     {
       "id": 3,
-      "title": "TestTitle3",
-      "category": "Test category",
-      "price": 3000
+      "slug": "devops",
+      "name": "DevOps",
+      "description": "Docker, Kubernetes, CI/CD pipelines & cloud scale."
     },
     {
       "id": 4,
-      "title": "TestTitle4",
-      "category": "Test category",
-      "price": 4000
-    },
-    {
-      "id": 5,
-      "title": "TestTitle5",
-      "category": "Test category",
-      "price": 5000
-    },
-    {
-      "id": 6,
-      "title": "TestTitle6",
-      "category": "Test category",
-      "price": 6000
-    },
-    {
-      "id": 7,
-      "title": "TestTitle7",
-      "category": "Test category",
-      "price": 7000
-    },
-    {
-      "id": 8,
-      "title": "TestTitle8",
-      "category": "Test category",
-      "price": 8000
-    }
-  ],
-  "t1_assets": [
-    {
-      "id": 1,
-      "symbol": "BTC",
-      "name": "Bitcoin",
-      "price": 64000,
-      "change24h": -0.8,
-      "marketCap": 1250000000000,
-      "featured": true
-    },
-    {
-      "id": 2,
-      "symbol": "ETH",
-      "name": "Ethereum",
-      "price": 3200,
-      "change24h": 1.2,
-      "marketCap": 400000000000,
-      "featured": false
-    }
-  ],
-  "t1_transactions": [
-    {
-      "id": 1,
-      "assetId": 1,
-      "type": "buy",
-      "qty": 0.01,
-      "price": 63000,
-      "date": "2025-08-15"
-    },
-    {
-      "id": 2,
-      "assetId": 2,
-      "type": "sell",
-      "qty": 0.5,
-      "price": 3100,
-      "date": "2025-08-20"
-    }
-  ],
-  "t1_watchlist": [
-    {
-      "id": 1,
-      "assetId": 1,
-      "userId": 1
-    },
-    {
-      "id": 2,
-      "assetId": 2,
-      "userId": 1
-    }
-  ],
-  "t2_prompts": [
-    {
-      "id": 1,
-      "title": "SEO Blog Writer",
-      "price": 9,
-      "rating": 4.7,
-      "tags": [
-        "seo",
-        "blog"
-      ],
-      "authorId": 1,
-      "createdAt": "2025-07-10"
-    },
-    {
-      "id": 2,
-      "title": "Code Review Helper",
-      "price": 12,
-      "rating": 4.5,
-      "tags": [
-        "code",
-        "review"
-      ],
-      "authorId": 2,
-      "createdAt": "2025-07-20"
-    }
-  ],
-  "t2_authors": [
-    {
-      "id": 1,
-      "name": "Alice",
-      "avatar": "alice.png"
-    },
-    {
-      "id": 2,
-      "name": "Bob",
-      "avatar": "bob.png"
-    }
-  ],
-  "t2_orders": [
-    {
-      "id": 1,
-      "userId": 1,
-      "promptIds": [
-        1
-      ],
-      "total": 9,
-      "date": "2025-08-01"
-    }
-  ],
-  "t2_reviews": [
-    {
-      "id": 1,
-      "promptId": 1,
-      "userId": 1,
-      "text": "Great!",
-      "rating": 5,
-      "date": "2025-08-02"
-    }
-  ],
-  "t3_projects": [
-    {
-      "id": 1,
-      "name": "Acme Website",
-      "clientId": 1,
-      "active": true
-    },
-    {
-      "id": 2,
-      "name": "Mobile App",
-      "clientId": 2,
-      "active": true
-    }
-  ],
-  "t3_timeEntries": [
-    {
-      "id": 1,
-      "projectId": 1,
-      "userId": 1,
-      "minutes": 90,
-      "note": "Landing page",
-      "date": "2025-08-21"
-    },
-    {
-      "id": 2,
-      "projectId": 2,
-      "userId": 1,
-      "minutes": 60,
-      "note": "Auth flow",
-      "date": "2025-08-22"
-    }
-  ],
-  "t3_clients": [
-    {
-      "id": 1,
-      "name": "Acme Inc."
-    },
-    {
-      "id": 2,
-      "name": "Globex"
-    }
-  ],
-  "t3_users": [
-    {
-      "id": 1,
-      "name": "Jane Doe",
-      "email": "jane@example.com"
-    }
-  ],
-  "t4_services": [
-    {
-      "id": 1,
-      "title": "Architecture Review",
-      "price": 1999
-    },
-    {
-      "id": 2,
-      "title": "Cloud Migration",
-      "price": 4999
-    }
-  ],
-  "t4_cases": [
-    {
-      "id": 1,
-      "serviceId": 1,
-      "title": "Monolith to Microservices",
-      "industry": "FinTech",
-      "rating": 4.8
-    },
-    {
-      "id": 2,
-      "serviceId": 2,
-      "title": "On-prem to AWS",
-      "industry": "E-commerce",
-      "rating": 4.6
-    }
-  ],
-  "t4_team": [
-    {
-      "id": 1,
-      "name": "Consultant A",
-      "role": "Solutions Architect"
-    },
-    {
-      "id": 2,
-      "name": "Consultant B",
-      "role": "Cloud Engineer"
-    }
-  ],
-  "t4_contacts": [
-    {
-      "id": 1,
-      "name": "Victor",
-      "email": "victor@example.com",
-      "message": "Need help",
-      "date": "2025-08-28"
-    }
-  ],
-  "t5_courses": [
-    {
-      "id": 1,
-      "title": "JS for Beginners",
-      "categoryId": 1,
-      "instructorId": 1,
-      "rating": 4.6,
-      "price": 29
-    },
-    {
-      "id": 2,
-      "title": "CSS Mastery",
-      "categoryId": 1,
-      "instructorId": 2,
-      "rating": 4.8,
-      "price": 19
+      "slug": "mobile",
+      "name": "Mobile",
+      "description": "Cross-platform mobile apps with Flutter & React Native."
     }
   ],
   "t5_instructors": [
     {
       "id": 1,
-      "name": "John Smith"
+      "name": "Elena Petrova",
+      "role": "Staff Frontend Engineer"
     },
     {
       "id": 2,
-      "name": "Mary Johnson"
+      "name": "Alex Rivera",
+      "role": "Principal Full-Stack Architect"
+    },
+    {
+      "id": 3,
+      "name": "Dr. Maya Lin",
+      "role": "Lead AI Research Scientist"
+    },
+    {
+      "id": 4,
+      "name": "Marcus Vance",
+      "role": "Cloud Infrastructure Lead"
+    },
+    {
+      "id": 5,
+      "name": "Elena Rostova",
+      "role": "Security Operations Architect"
+    },
+    {
+      "id": 6,
+      "name": "Sofia Alvarez",
+      "role": "Mobile Systems Engineer"
     }
   ],
-  "t5_categories": [
+  "t5_courses": [
     {
       "id": 1,
-      "name": "Web Development"
+      "title": "Frontend Web Development",
+      "track": "FRONTEND TRACK",
+      "level": "Intermediate",
+      "categoryId": 1,
+      "instructorId": 1,
+      "price": 49,
+      "rating": 4.9,
+      "likes": 128,
+      "liked": false,
+      "durationHours": 42,
+      "stack": [
+        "React"
+      ],
+      "createdAt": "2026-09-12",
+      "description": "Master modern frontend engineering from the ground up. Build lightning-fast web applications with clean architecture, semantic HTML, robust JavaScript, and production-ready React components.",
+      "imageWebp": "https://placehold.co/600x340/12192c/b8c7fa.webp?text=Frontend+Web+Dev",
+      "imagePng": "https://placehold.co/600x340/12192c/b8c7fa.png?text=Frontend+Web+Dev",
+      "outcomes": [
+        "Semantic HTML5 architecture and accessible CSS layout systems (Flexbox & Grid).",
+        "Advanced asynchronous JavaScript, closures, and modern DOM manipulation techniques.",
+        "Component-driven development with React, state management, and custom hooks.",
+        "Performance optimization, testing suites, and automated CI/CD deployment pipelines."
+      ],
+      "curriculum": [
+        {
+          "number": "01",
+          "title": "Lesson 1: Introduction to HTML & CSS",
+          "description": "Semantic document structure, ARIA landmarks, modern CSS variables, Flexbox, and responsive Grid layouts."
+        },
+        {
+          "number": "02",
+          "title": "Lesson 2: Advanced JavaScript & DOM",
+          "description": "ES modules, event loop, Promises, async/await, Fetch API integration, and clean state management."
+        },
+        {
+          "number": "03",
+          "title": "Lesson 3: Modern React Frameworks",
+          "description": "Component composition, custom hooks, routing, performance profiling, and production deployment."
+        }
+      ]
     },
     {
       "id": 2,
-      "name": "Data Science"
+      "title": "Full-Stack Web Engineering",
+      "track": "FULLSTACK TRACK",
+      "level": "Intermediate",
+      "categoryId": 1,
+      "instructorId": 2,
+      "price": 59,
+      "rating": 4.8,
+      "likes": 94,
+      "liked": false,
+      "durationHours": 56,
+      "stack": [
+        "React",
+        "Python"
+      ],
+      "createdAt": "2026-09-18",
+      "description": "Master modern frontend frameworks, backend REST APIs, database modeling, and containerized deployment.",
+      "imageWebp": "https://placehold.co/600x340/12192c/60a5fa.webp?text=Full-Stack+Web",
+      "imagePng": "https://placehold.co/600x340/12192c/60a5fa.png?text=Full-Stack+Web",
+      "outcomes": [
+        "End-to-end RESTful API architecture with Python and relational databases.",
+        "Interactive single-page interfaces with React and modular state stores.",
+        "Authentication flows, JWT security, and role-based access control.",
+        "Automated integration testing and cloud container orchestration."
+      ],
+      "curriculum": [
+        {
+          "number": "01",
+          "title": "Lesson 1: Backend API & Data Modeling",
+          "description": "Designing normalized schemas, REST endpoints, and request validation."
+        },
+        {
+          "number": "02",
+          "title": "Lesson 2: Frontend Client Architecture",
+          "description": "Connecting React clients to asynchronous APIs with caching and error boundaries."
+        },
+        {
+          "number": "03",
+          "title": "Lesson 3: Production Deployment",
+          "description": "Environment configuration, CI pipelines, and zero-downtime releases."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Machine Learning Pipelines",
+      "track": "DATA SCIENCE TRACK",
+      "level": "Advanced",
+      "categoryId": 2,
+      "instructorId": 3,
+      "price": 69,
+      "rating": 4.9,
+      "likes": 152,
+      "liked": false,
+      "durationHours": 48,
+      "stack": [
+        "Python",
+        "AWS"
+      ],
+      "createdAt": "2026-10-02",
+      "description": "Build, train, and deploy production-ready AI models at scale with reproducible feature stores and monitoring.",
+      "imageWebp": "https://placehold.co/600x340/12192c/b8c7fa.webp?text=ML+Pipelines",
+      "imagePng": "https://placehold.co/600x340/12192c/b8c7fa.png?text=ML+Pipelines",
+      "outcomes": [
+        "Automated data preprocessing and feature engineering pipelines in Python.",
+        "Model training, hyperparameter tuning, and experiment tracking.",
+        "Serving low-latency inference endpoints on AWS infrastructure.",
+        "Detecting data drift and automating model retraining workflows."
+      ],
+      "curriculum": [
+        {
+          "number": "01",
+          "title": "Lesson 1: Data Ingestion & Feature Stores",
+          "description": "Building deterministic ETL pipelines and reproducible datasets."
+        },
+        {
+          "number": "02",
+          "title": "Lesson 2: Training & Evaluation",
+          "description": "Cross-validation strategies, metric selection, and model serialization."
+        },
+        {
+          "number": "03",
+          "title": "Lesson 3: Cloud Inference Serving",
+          "description": "Packaging models in containers and scaling inference on AWS."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Cloud Infrastructure & DevOps",
+      "track": "DEVOPS TRACK",
+      "level": "Intermediate",
+      "categoryId": 3,
+      "instructorId": 4,
+      "price": 55,
+      "rating": 4.7,
+      "likes": 87,
+      "liked": false,
+      "durationHours": 44,
+      "stack": [
+        "Kubernetes",
+        "AWS"
+      ],
+      "createdAt": "2026-10-10",
+      "description": "Automate deployments with Docker, Kubernetes, Terraform, and resilient multi-region AWS clusters.",
+      "imageWebp": "https://placehold.co/600x340/12192c/60a5fa.webp?text=Cloud+%26+DevOps",
+      "imagePng": "https://placehold.co/600x340/12192c/60a5fa.png?text=Cloud+%26+DevOps",
+      "outcomes": [
+        "Multi-stage Docker builds and container security hardening.",
+        "Kubernetes cluster architecture, deployments, services, and ingress.",
+        "Infrastructure as Code using declarative Terraform modules.",
+        "Observability stacks with Prometheus metrics and centralized logging."
+      ],
+      "curriculum": [
+        {
+          "number": "01",
+          "title": "Lesson 1: Containerization Fundamentals",
+          "description": "Optimizing Docker images, networking, and persistent volumes."
+        },
+        {
+          "number": "02",
+          "title": "Lesson 2: Kubernetes Orchestration",
+          "description": "Pods, autoscaling, Helm charts, and rolling updates."
+        },
+        {
+          "number": "03",
+          "title": "Lesson 3: AWS Cloud Automation",
+          "description": "Provisioning VPCs, EKS clusters, and IAM policies."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Cybersecurity Fundamentals",
+      "track": "SECURITY TRACK",
+      "level": "Beginner",
+      "categoryId": 3,
+      "instructorId": 5,
+      "price": 39,
+      "rating": 4.6,
+      "likes": 73,
+      "liked": false,
+      "durationHours": 30,
+      "stack": [
+        "Python"
+      ],
+      "createdAt": "2026-10-15",
+      "description": "Understand threat modeling, network security protocols, vulnerability scanning, and defensive hardening.",
+      "imageWebp": "https://placehold.co/600x340/12192c/34d399.webp?text=Cybersecurity",
+      "imagePng": "https://placehold.co/600x340/12192c/34d399.png?text=Cybersecurity",
+      "outcomes": [
+        "Core cryptographic primitives, TLS handshakes, and PKI management.",
+        "OWASP Top 10 web vulnerabilities and secure coding defenses.",
+        "Network traffic inspection and automated reconnaissance scripts.",
+        "Incident response playbooks and system hardening checklists."
+      ],
+      "curriculum": [
+        {
+          "number": "01",
+          "title": "Lesson 1: Threat Modeling & Cryptography",
+          "description": "Symmetric/asymmetric encryption, hashing, and certificate chains."
+        },
+        {
+          "number": "02",
+          "title": "Lesson 2: Web Application Security",
+          "description": "Preventing XSS, CSRF, SQL injection, and broken authentication."
+        },
+        {
+          "number": "03",
+          "title": "Lesson 3: Defensive Monitoring",
+          "description": "Log auditing, intrusion detection, and automated alerts."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Advanced Database Design",
+      "track": "BACKEND TRACK",
+      "level": "Intermediate",
+      "categoryId": 1,
+      "instructorId": 2,
+      "price": 49,
+      "rating": 4.8,
+      "likes": 110,
+      "liked": false,
+      "durationHours": 38,
+      "stack": [
+        "Python",
+        "AWS"
+      ],
+      "createdAt": "2026-10-22",
+      "description": "Optimize SQL queries, design distributed NoSQL datastores, indexing strategies, and high-availability replication.",
+      "imageWebp": "https://placehold.co/600x340/12192c/b8c7fa.webp?text=Database+Design",
+      "imagePng": "https://placehold.co/600x340/12192c/b8c7fa.png?text=Database+Design",
+      "outcomes": [
+        "Execution plan profiling, B-Tree and GIN indexing optimization.",
+        "ACID transactions, isolation levels, and deadlock prevention.",
+        "Partitioning, sharding, and read-replica scaling patterns.",
+        "Hybrid architectures combining PostgreSQL with Redis caching."
+      ],
+      "curriculum": [
+        {
+          "number": "01",
+          "title": "Lesson 1: Relational Modeling & Normalization",
+          "description": "Schema design, constraints, and query planner internals."
+        },
+        {
+          "number": "02",
+          "title": "Lesson 2: Indexing & Query Tuning",
+          "description": "Eliminating sequential scans and optimizing complex joins."
+        },
+        {
+          "number": "03",
+          "title": "Lesson 3: Distributed Data Systems",
+          "description": "Replication topologies, caching layers, and failover testing."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Mobile App Architecture",
+      "track": "MOBILE TRACK",
+      "level": "Beginner",
+      "categoryId": 4,
+      "instructorId": 6,
+      "price": 45,
+      "rating": 4.7,
+      "likes": 65,
+      "liked": false,
+      "durationHours": 36,
+      "stack": [
+        "React"
+      ],
+      "createdAt": "2026-11-01",
+      "description": "Build native-performing cross-platform applications using React Native, offline storage, and smooth animations.",
+      "imageWebp": "https://placehold.co/600x340/12192c/60a5fa.webp?text=Mobile+Architecture",
+      "imagePng": "https://placehold.co/600x340/12192c/60a5fa.png?text=Mobile+Architecture",
+      "outcomes": [
+        "Cross-platform navigation stacks and responsive mobile layouts.",
+        "Offline-first data synchronization and local storage persistence.",
+        "60fps gesture animations and native device API integration.",
+        "Automated builds and release pipelines for iOS and Android."
+      ],
+      "curriculum": [
+        {
+          "number": "01",
+          "title": "Lesson 1: Cross-Platform UI Foundations",
+          "description": "Flexbox mobile layouts, safe areas, and adaptive typography."
+        },
+        {
+          "number": "02",
+          "title": "Lesson 2: Offline Storage & Sync",
+          "description": "Local databases, optimistic updates, and background sync."
+        },
+        {
+          "number": "03",
+          "title": "Lesson 3: Native Modules & Store Release",
+          "description": "Camera, push notifications, and app store packaging."
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Data Science & Python Mastery",
+      "track": "DATA SCIENCE TRACK",
+      "level": "Intermediate",
+      "categoryId": 2,
+      "instructorId": 3,
+      "price": 49,
+      "rating": 4.9,
+      "likes": 141,
+      "liked": false,
+      "durationHours": 52,
+      "stack": [
+        "Python"
+      ],
+      "createdAt": "2026-11-08",
+      "description": "Analyze complex datasets, build statistical models, and create interactive analytical dashboards with Python.",
+      "imageWebp": "https://placehold.co/600x340/12192c/b8c7fa.webp?text=Data+Science",
+      "imagePng": "https://placehold.co/600x340/12192c/b8c7fa.png?text=Data+Science",
+      "outcomes": [
+        "Vectorized numerical computing with NumPy and Pandas.",
+        "Exploratory data analysis and statistical hypothesis testing.",
+        "Supervised learning algorithms with Scikit-Learn.",
+        "Reproducible analytical notebooks and automated reporting."
+      ],
+      "curriculum": [
+        {
+          "number": "01",
+          "title": "Lesson 1: Data Wrangling with Pandas",
+          "description": "Cleaning, merging, and aggregating large tabular datasets."
+        },
+        {
+          "number": "02",
+          "title": "Lesson 2: Statistical Modeling",
+          "description": "Distributions, A/B testing, and regression analysis."
+        },
+        {
+          "number": "03",
+          "title": "Lesson 3: Predictive Algorithms",
+          "description": "Classification, clustering, and feature importance."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Cloud DevOps & Containers",
+      "track": "DEVOPS TRACK",
+      "level": "Beginner",
+      "categoryId": 3,
+      "instructorId": 4,
+      "price": 39,
+      "rating": 4.6,
+      "likes": 58,
+      "liked": false,
+      "durationHours": 34,
+      "stack": [
+        "Kubernetes"
+      ],
+      "createdAt": "2026-11-15",
+      "description": "Start your DevOps journey with Linux essentials, Docker containers, CI workflows, and Kubernetes basics.",
+      "imageWebp": "https://placehold.co/600x340/12192c/34d399.webp?text=Cloud+DevOps",
+      "imagePng": "https://placehold.co/600x340/12192c/34d399.png?text=Cloud+DevOps",
+      "outcomes": [
+        "Linux shell scripting, process management, and networking.",
+        "Containerizing web services with Docker and Docker Compose.",
+        "Automated build and test pipelines with GitHub Actions.",
+        "Deploying your first multi-container app to Kubernetes."
+      ],
+      "curriculum": [
+        {
+          "number": "01",
+          "title": "Lesson 1: Linux & Networking Basics",
+          "description": "Permissions, SSH, DNS, HTTP routing, and bash automation."
+        },
+        {
+          "number": "02",
+          "title": "Lesson 2: Docker & Compose",
+          "description": "Writing Dockerfiles and orchestrating local service stacks."
+        },
+        {
+          "number": "03",
+          "title": "Lesson 3: Intro to Kubernetes",
+          "description": "Cluster nodes, pods, ConfigMaps, and health probes."
+        }
+      ]
     }
   ],
   "t5_reviews": [
     {
       "id": 1,
       "courseId": 1,
-      "userId": 1,
-      "text": "Nice course",
+      "author": "Andrii T.",
+      "text": "Clear architecture explanations and practical React assignments.",
       "rating": 5,
-      "date": "2025-08-15"
+      "date": "2026-10-20"
     }
   ],
   "t5_enrollments": [
     {
       "id": 1,
       "courseId": 1,
-      "userId": 1,
-      "date": "2025-08-16"
-    }
-  ],
-  "t6_articles": [
-    {
-      "id": 1,
-      "title": "New AI model",
-      "sourceId": 1,
-      "topicId": 1,
-      "date": "2025-09-01",
-      "tags": [
-        "ai",
-        "ml"
-      ],
-      "bookmarked": false
-    },
-    {
-      "id": 2,
-      "title": "Ethics in AI",
-      "sourceId": 2,
-      "topicId": 2,
-      "date": "2025-09-02",
-      "tags": [
-        "ethics"
-      ],
-      "bookmarked": true
-    }
-  ],
-  "t6_sources": [
-    {
-      "id": 1,
-      "name": "AI Times"
-    },
-    {
-      "id": 2,
-      "name": "Tech Daily"
-    }
-  ],
-  "t6_topics": [
-    {
-      "id": 1,
-      "name": "Models"
-    },
-    {
-      "id": 2,
-      "name": "Ethics"
-    }
-  ],
-  "t6_bookmarks": [
-    {
-      "id": 1,
-      "articleId": 2,
-      "userId": 1,
-      "date": "2025-09-03"
-    }
-  ],
-  "t7_tools": [
-    {
-      "id": 1,
-      "name": "Regex Tester",
-      "categoryId": 1,
-      "stars": 120,
-      "tags": [
-        "regex",
-        "testing"
-      ]
-    },
-    {
-      "id": 2,
-      "name": "JSON Formatter",
-      "categoryId": 1,
-      "stars": 220,
-      "tags": [
-        "json",
-        "format"
-      ]
-    }
-  ],
-  "t7_categories": [
-    {
-      "id": 1,
-      "name": "Utilities"
-    },
-    {
-      "id": 2,
-      "name": "Security"
-    }
-  ],
-  "t7_snippets": [
-    {
-      "id": 1,
-      "toolId": 1,
-      "title": "Email regex",
-      "code": "/^\\S+@\\S+\\.\\S+$/"
-    },
-    {
-      "id": 2,
-      "toolId": 2,
-      "title": "Pretty print",
-      "code": "JSON.stringify(obj, null, 2)"
-    }
-  ],
-  "t8_markets": [
-    {
-      "id": 1,
-      "name": "Spot"
-    },
-    {
-      "id": 2,
-      "name": "Futures"
-    }
-  ],
-  "t8_pairs": [
-    {
-      "id": 1,
-      "marketId": 1,
-      "symbol": "BTC/USDT",
-      "price": 64000,
-      "change24h": -0.6
-    },
-    {
-      "id": 2,
-      "marketId": 1,
-      "symbol": "ETH/USDT",
-      "price": 3200,
-      "change24h": 1.1
-    }
-  ],
-  "t8_orders": [
-    {
-      "id": 1,
-      "pairId": 1,
-      "side": "buy",
-      "qty": 0.002,
-      "price": 63500,
-      "status": "filled",
-      "date": "2025-09-04"
-    },
-    {
-      "id": 2,
-      "pairId": 2,
-      "side": "sell",
-      "qty": 0.1,
-      "price": 3250,
-      "status": "open",
-      "date": "2025-09-05"
-    }
-  ],
-  "t8_balances": [
-    {
-      "id": 1,
-      "asset": "USDT",
-      "amount": 1000,
-      "userId": 1
-    },
-    {
-      "id": 2,
-      "asset": "BTC",
-      "amount": 0.01,
-      "userId": 1
-    }
-  ],
-  "t8_trades": [
-    {
-      "id": 1,
-      "orderId": 1,
-      "pairId": 1,
-      "price": 63500,
-      "qty": 0.002,
-      "date": "2025-09-04"
-    }
-  ],
-  "t9_jobs": [
-    {
-      "id": 1,
-      "title": "Frontend Developer",
-      "companyId": 1,
-      "location": "Remote",
-      "salary": 3000,
-      "tags": [
-        "react",
-        "css"
-      ],
-      "date": "2025-08-29"
-    },
-    {
-      "id": 2,
-      "title": "Backend Engineer",
-      "companyId": 2,
-      "location": "Hybrid",
-      "salary": 3500,
-      "tags": [
-        "node",
-        "db"
-      ],
-      "date": "2025-08-30"
-    }
-  ],
-  "t9_companies": [
-    {
-      "id": 1,
-      "name": "Startly"
-    },
-    {
-      "id": 2,
-      "name": "TechNova"
-    }
-  ],
-  "t9_applications": [
-    {
-      "id": 1,
-      "jobId": 1,
-      "name": "Jane",
-      "email": "jane@example.com",
-      "cvUrl": "#",
-      "date": "2025-09-01"
-    }
-  ],
-  "t10_recipes": [
-    {
-      "id": 1,
-      "title": "Pasta Primavera",
-      "time": 25,
-      "calories": 520,
-      "tagIds": [
-        1
-      ],
-      "date": "2025-08-10"
-    },
-    {
-      "id": 2,
-      "title": "Chicken Salad",
-      "time": 15,
-      "calories": 320,
-      "tagIds": [
-        2
-      ],
-      "date": "2025-08-11"
-    }
-  ],
-  "t10_ingredients": [
-    {
-      "id": 1,
-      "name": "Pasta"
-    },
-    {
-      "id": 2,
-      "name": "Chicken"
-    },
-    {
-      "id": 3,
-      "name": "Tomato"
-    }
-  ],
-  "t10_tags": [
-    {
-      "id": 1,
-      "name": "vegetarian"
-    },
-    {
-      "id": 2,
-      "name": "keto"
-    }
-  ],
-  "t10_favorites": [
-    {
-      "id": 1,
-      "recipeId": 2,
-      "userId": 1,
-      "date": "2025-08-12"
+      "fullName": "Jane Doe",
+      "email": "jane.doe@example.com",
+      "promoCode": "",
+      "total": 49,
+      "createdAt": "2026-11-10T10:30:00.000Z"
     }
   ]
 }
