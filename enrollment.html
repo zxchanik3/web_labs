@@ -7,7 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" crossorigin href="./assets/main-_evSwKGQ.css">
+  <script type="module" crossorigin src="./assets/main-BAWfDxX7.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-BGIvaBXv.css">
 </head>
 <body>
   <header class="header">
@@ -63,7 +64,9 @@
             </div>
           </div>
 
-          <form class="payment-form" action="#" method="post">
+          <div id="enrollment-status" class="enrollment-status" role="status" aria-live="polite" hidden></div>
+
+          <form class="payment-form" id="enrollment-form" action="#" method="post" novalidate>
             <div class="payment-form__group">
               <label for="full-name" class="payment-form__label" data-i18n="payment.name">Full Name</label>
               <input
@@ -72,22 +75,44 @@
                 name="fullName"
                 class="payment-form__input"
                 placeholder="Alex Mercer"
-                data-i18n-placeholder="payment.namePlaceholder"
+                minlength="2"
+                maxlength="60"
+                pattern="^[A-Za-z\s'-]{2,60}$"
                 required
               >
+              <span class="payment-form__error" data-error-for="fullName" aria-live="polite"></span>
             </div>
 
-            <div class="payment-form__group">
-              <label for="email" class="payment-form__label" data-i18n="payment.email">Email Address</label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                class="payment-form__input"
-                placeholder="alex.mercer@example.com"
-                data-i18n-placeholder="payment.emailPlaceholder"
-                required
-              >
+            <div class="payment-form__row">
+              <div class="payment-form__group">
+                <label for="email" class="payment-form__label" data-i18n="payment.email">Email Address</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  class="payment-form__input"
+                  placeholder="alex.mercer@example.com"
+                  maxlength="100"
+                  pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$"
+                  required
+                >
+                <span class="payment-form__error" data-error-for="email" aria-live="polite"></span>
+              </div>
+
+              <div class="payment-form__group">
+                <label for="seats" class="payment-form__label">Seats / Licenses</label>
+                <input
+                  type="number"
+                  id="seats"
+                  name="seats"
+                  class="payment-form__input text-mono"
+                  value="1"
+                  min="1"
+                  max="10"
+                  required
+                >
+                <span class="payment-form__error" data-error-for="seats" aria-live="polite"></span>
+              </div>
             </div>
 
             <div class="payment-form__group">
@@ -97,10 +122,12 @@
                 id="card-number"
                 name="cardNumber"
                 class="payment-form__input text-mono"
-                placeholder="4532 •••• •••• 8920"
+                placeholder="4532 1234 5678 8920"
                 maxlength="19"
+                pattern="^(?:\d{4}[\s-]?){3}\d{4}$"
                 required
               >
+              <span class="payment-form__error" data-error-for="cardNumber" aria-live="polite"></span>
             </div>
 
             <div class="payment-form__row">
@@ -113,8 +140,10 @@
                   class="payment-form__input text-mono"
                   placeholder="MM/YY"
                   maxlength="5"
+                  pattern="^(0[1-9]|1[0-2])\/\d{2}$"
                   required
                 >
+                <span class="payment-form__error" data-error-for="expiry" aria-live="polite"></span>
               </div>
 
               <div class="payment-form__group">
@@ -124,24 +153,31 @@
                   id="cvc"
                   name="cvc"
                   class="payment-form__input text-mono"
-                  placeholder="•••"
+                  placeholder="123"
                   maxlength="4"
+                  pattern="^\d{3,4}$"
                   required
                 >
+                <span class="payment-form__error" data-error-for="cvc" aria-live="polite"></span>
               </div>
             </div>
 
-            <label class="form-checkbox payment-form__terms">
-              <input type="checkbox" name="terms" required>
-              <span data-i18n="payment.terms">
-                I agree to the <a href="#terms" class="payment-form__link">Terms of Service</a> and immediate course access policy.
-              </span>
-            </label>
+            <div class="payment-form__group">
+              <label class="form-checkbox payment-form__terms">
+                <input type="checkbox" name="terms" required>
+                <span data-i18n="payment.terms">
+                  I agree to the <a href="#terms" class="payment-form__link">Terms of Service</a> and immediate course access policy.
+                </span>
+              </label>
+              <span class="payment-form__error" data-error-for="terms" aria-live="polite"></span>
+            </div>
 
-            <button type="submit" class="payment-form__submit" data-i18n="payment.submit">
+            <button type="submit" id="enrollment-submit" class="payment-form__submit" data-i18n="payment.submit">
               Confirm Order &rarr;
             </button>
           </form>
+
+          <div id="enrollment-history" class="enrollment-history" hidden></div>
         </section>
 
         <!-- Right Card: Order Summary -->
@@ -150,24 +186,24 @@
 
           <div class="order-summary__course">
             <picture class="order-summary__thumb">
-              <source srcset="https://placehold.co/120x80/19223a/b8c7fa.webp?text=Web" type="image/webp">
-              <img src="https://placehold.co/120x80/19223a/b8c7fa.png?text=Web" alt="Frontend Web Development course thumbnail" loading="lazy">
+              <source id="summary-img-webp" srcset="https://placehold.co/120x80/19223a/b8c7fa.webp?text=Web" type="image/webp">
+              <img id="summary-img-png" src="https://placehold.co/120x80/19223a/b8c7fa.png?text=Web" alt="Frontend Web Development course thumbnail" loading="lazy">
             </picture>
             <div class="order-summary__course-info">
               <span class="order-summary__cert" data-i18n="summary.cert">TECHSKILL CERTIFICATION</span>
-              <h3 class="order-summary__course-name" data-i18n="summary.courseName">Frontend Web Development</h3>
-              <p class="order-summary__meta" data-i18n="summary.meta">Lifetime Access &bull; 42 Modules</p>
+              <h3 id="summary-course-name" class="order-summary__course-name" data-i18n="summary.courseName">Frontend Web Development</h3>
+              <p id="summary-course-meta" class="order-summary__meta" data-i18n="summary.meta">Lifetime Access &bull; 42 Hours</p>
             </div>
           </div>
 
           <div class="order-summary__breakdown">
             <div class="order-summary__row">
               <span data-i18n="summary.price">Course Price</span>
-              <span class="text-mono">$199.00</span>
+              <span id="summary-base-price" class="text-mono">$49.00</span>
             </div>
             <div class="order-summary__row">
-              <span data-i18n="summary.discount">Seasonal Discount</span>
-              <span class="text-mono order-summary__discount">-$150.00</span>
+              <span>Licenses Quantity</span>
+              <span id="summary-seats-count" class="text-mono">1x</span>
             </div>
             <div class="order-summary__row">
               <span data-i18n="summary.taxes">Taxes &amp; Fees</span>
@@ -177,7 +213,7 @@
 
           <div class="order-summary__row order-summary__row--total">
             <span data-i18n="summary.total">Total Due</span>
-            <span class="order-summary__total-price text-mono">$49</span>
+            <span id="summary-total-price" class="order-summary__total-price text-mono">$49</span>
           </div>
 
           <ul class="order-summary__benefits">
@@ -199,6 +235,6 @@
       </ul>
     </nav>
   </div>
-</footer>
+</footer>
 </body>
 </html>
