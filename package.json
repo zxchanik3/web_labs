@@ -3,16 +3,17 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "scripts": {
-    "dev:webpack": "concurrently \"webpack serve --mode=development\" \"json-server --watch api/db.json --routes api/routes.json --port 5174\"",
-    "dev:vite": "concurrently \"vite\" \"json-server --watch api/db.json --routes api/routes.json --port 5174\"",
-    "build:webpack": "npm run lint && webpack --mode=production",
-    "build:vite": "npm run lint && vite build",
-    "deploy": "vite build && gh-pages -d dist",
-    "preview:webpack": "npm run lint && webpack serve --mode=development",
-    "preview:vite": "npm run lint && vite preview",
-    "lint": "eslint . --ext .js"
-  },
+"scripts": {
+  "start": "json-server --watch api/db.json --routes api/routes.json --host 0.0.0.0 --port 10000",
+  "dev:webpack": "concurrently \"webpack serve --mode=development\" \"json-server --watch api/db.json --routes api/routes.json --port 5174\"",
+  "dev:vite": "concurrently \"vite\" \"json-server --watch api/db.json --routes api/routes.json --port 5174\"",
+  "build:webpack": "npm run lint && webpack --mode=production",
+  "build:vite": "npm run lint && vite build",
+  "deploy": "vite build && gh-pages -d dist",
+  "preview:webpack": "npm run lint && webpack serve --mode=development",
+  "preview:vite": "npm run lint && vite preview",
+  "lint": "eslint . --ext .js"
+},
   "devDependencies": {
     "@babel/core": "^7.23.0",
     "@babel/preset-env": "^7.23.0",

@@ -7,7 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" crossorigin href="./assets/main-_evSwKGQ.css">
+  <script type="module" crossorigin src="./assets/main-BAWfDxX7.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-BGIvaBXv.css">
 </head>
 <body>
   <header class="header">
@@ -46,27 +47,47 @@
           <h1 class="catalog__title" data-i18n="catalog.title">All Courses</h1>
         </div>
 
-        <form class="catalog__search" role="search" action="#" method="get">
-          <svg class="catalog__search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input
-            type="search"
-            name="q"
-            class="catalog__search-input"
-            placeholder="Search..."
-            aria-label="Search courses"
-            data-i18n-placeholder="catalog.searchPlaceholder"
-          >
-        </form>
+        <div class="catalog__controls">
+          <form class="catalog__search" role="search" action="#" method="get">
+            <svg class="catalog__search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              name="q"
+              id="catalog-search-input"
+              class="catalog__search-input"
+              placeholder="Search courses..."
+              aria-label="Search courses"
+              data-i18n-placeholder="catalog.searchPlaceholder"
+            >
+          </form>
+
+          <label class="catalog__sort">
+            <span class="u-sr-only">Sort courses</span>
+            <select id="catalog-sort-select" name="sort" class="catalog__sort-select" aria-label="Sort courses">
+              <option value="default">Sort: Recommended</option>
+              <option value="rating-desc">Highest Rated</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="duration-desc">Duration: Longest</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <!-- Status & Cache Banner -->
+      <div class="catalog__status-bar" aria-live="polite">
+        <span id="catalog-results-count" class="catalog__results-count">Showing courses</span>
+        <span id="catalog-cache-badge" class="catalog__cache-badge" hidden>Cached</span>
       </div>
 
       <!-- Two-Column Catalog Layout -->
       <div class="catalog__layout">
         <!-- Sidebar Filters -->
         <aside class="catalog__sidebar" aria-label="Course filters">
-          <form class="catalog__filters" action="#" method="get">
+          <form class="catalog__filters" id="catalog-filters-form" action="#" method="get">
             <div class="filter-group">
               <div class="filter-group__header">
                 <h2 class="filter-group__title" data-i18n="filters.levelTitle">Filter Level</h2>
@@ -74,12 +95,12 @@
               </div>
 
               <label class="filter-group__label">
-                <input type="checkbox" name="level" value="beginner" checked>
+                <input type="checkbox" name="level" value="beginner">
                 <span data-i18n="filters.beginner">Beginner</span>
               </label>
 
               <label class="filter-group__label">
-                <input type="checkbox" name="level" value="intermediate" checked>
+                <input type="checkbox" name="level" value="intermediate">
                 <span data-i18n="filters.intermediate">Intermediate</span>
               </label>
 
@@ -113,141 +134,11 @@
           </form>
         </aside>
 
-        <!-- Courses Grid -->
+        <!-- Courses Grid & Pagination -->
         <section class="catalog__main" aria-label="Courses list">
-          <div class="catalog__grid">
-            <!-- Card 1 -->
-            <article class="course-card" itemscope itemtype="https://schema.org/Course">
-              <picture class="course-card__media">
-                <source srcset="https://placehold.co/600x340/12192c/60a5fa.webp?text=Full-Stack+Web" type="image/webp">
-                <img src="https://placehold.co/600x340/12192c/60a5fa.png?text=Full-Stack+Web" alt="Full-Stack Web Engineering" class="course-card__img" itemprop="image" loading="lazy">
-              </picture>
-              <div class="course-card__body">
-                <span class="course-card__tag" data-i18n="level.intermediate">INTERMEDIATE</span>
-                <h2 class="course-card__title" itemprop="name" data-i18n="course1.title">Full-Stack Web Engineering</h2>
-                <p class="course-card__description" itemprop="description" data-i18n="course1.desc">Master modern frontend frameworks, backend...</p>
-                <span class="u-sr-only" itemprop="provider" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Alex Rivera</span></span>
-                <div class="course-card__footer">
-                  <span class="course-card__price" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                    <meta itemprop="price" content="49">
-                    <meta itemprop="priceCurrency" content="USD">
-                    $49
-                  </span>
-                  <a href="course-details.html" class="course-card__button" data-i18n="course.view">View Course</a>
-                </div>
-              </div>
-            </article>
-
-            <!-- Card 2 -->
-            <article class="course-card" itemscope itemtype="https://schema.org/Course">
-              <picture class="course-card__media">
-                <source srcset="https://placehold.co/600x340/12192c/b8c7fa.webp?text=ML+Pipelines" type="image/webp">
-                <img src="https://placehold.co/600x340/12192c/b8c7fa.png?text=ML+Pipelines" alt="Machine Learning Pipelines" class="course-card__img" itemprop="image" loading="lazy">
-              </picture>
-              <div class="course-card__body">
-                <span class="course-card__tag" data-i18n="level.advanced">ADVANCED</span>
-                <h2 class="course-card__title" itemprop="name" data-i18n="course2.title">Machine Learning Pipelines</h2>
-                <p class="course-card__description" itemprop="description" data-i18n="course2.desc">Build, train, and deploy production-ready AI models at...</p>
-                <span class="u-sr-only" itemprop="provider" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Dr. Maya Lin</span></span>
-                <div class="course-card__footer">
-                  <span class="course-card__price" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                    <meta itemprop="price" content="49">
-                    <meta itemprop="priceCurrency" content="USD">
-                    $49
-                  </span>
-                  <a href="course-details.html" class="course-card__button" data-i18n="course.view">View Course</a>
-                </div>
-              </div>
-            </article>
-
-            <!-- Card 3 -->
-            <article class="course-card" itemscope itemtype="https://schema.org/Course">
-              <picture class="course-card__media">
-                <source srcset="https://placehold.co/600x340/12192c/60a5fa.webp?text=Cloud+%26+DevOps" type="image/webp">
-                <img src="https://placehold.co/600x340/12192c/60a5fa.png?text=Cloud+%26+DevOps" alt="Cloud Infrastructure and DevOps" class="course-card__img" itemprop="image" loading="lazy">
-              </picture>
-              <div class="course-card__body">
-                <span class="course-card__tag" data-i18n="level.intermediate">INTERMEDIATE</span>
-                <h2 class="course-card__title" itemprop="name" data-i18n="course3.title">Cloud Infrastructure &amp; DevOps</h2>
-                <p class="course-card__description" itemprop="description" data-i18n="course3.desc">Automate deployments with Docker, Kubernetes, Terraform,...</p>
-                <span class="u-sr-only" itemprop="provider" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Marcus Vance</span></span>
-                <div class="course-card__footer">
-                  <span class="course-card__price" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                    <meta itemprop="price" content="49">
-                    <meta itemprop="priceCurrency" content="USD">
-                    $49
-                  </span>
-                  <a href="course-details.html" class="course-card__button" data-i18n="course.view">View Course</a>
-                </div>
-              </div>
-            </article>
-
-            <!-- Card 4 -->
-            <article class="course-card" itemscope itemtype="https://schema.org/Course">
-              <picture class="course-card__media">
-                <source srcset="https://placehold.co/600x340/12192c/34d399.webp?text=Cybersecurity" type="image/webp">
-                <img src="https://placehold.co/600x340/12192c/34d399.png?text=Cybersecurity" alt="Cybersecurity Fundamentals" class="course-card__img" itemprop="image" loading="lazy">
-              </picture>
-              <div class="course-card__body">
-                <span class="course-card__tag" data-i18n="level.beginner">BEGINNER</span>
-                <h2 class="course-card__title" itemprop="name" data-i18n="course4.title">Cybersecurity Fundamentals</h2>
-                <p class="course-card__description" itemprop="description" data-i18n="course4.desc">Understand threat modeling, network security protocols, and...</p>
-                <span class="u-sr-only" itemprop="provider" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Elena Rostova</span></span>
-                <div class="course-card__footer">
-                  <span class="course-card__price" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                    <meta itemprop="price" content="49">
-                    <meta itemprop="priceCurrency" content="USD">
-                    $49
-                  </span>
-                  <a href="course-details.html" class="course-card__button" data-i18n="course.view">View Course</a>
-                </div>
-              </div>
-            </article>
-
-            <!-- Card 5 -->
-            <article class="course-card" itemscope itemtype="https://schema.org/Course">
-              <picture class="course-card__media">
-                <source srcset="https://placehold.co/600x340/12192c/b8c7fa.webp?text=Database+Design" type="image/webp">
-                <img src="https://placehold.co/600x340/12192c/b8c7fa.png?text=Database+Design" alt="Advanced Database Design" class="course-card__img" itemprop="image" loading="lazy">
-              </picture>
-              <div class="course-card__body">
-                <span class="course-card__tag" data-i18n="level.intermediate">INTERMEDIATE</span>
-                <h2 class="course-card__title" itemprop="name" data-i18n="course5.title">Advanced Database Design</h2>
-                <p class="course-card__description" itemprop="description" data-i18n="course5.desc">Optimize SQL queries, design distributed NoSQL datastores,...</p>
-                <span class="u-sr-only" itemprop="provider" itemscope itemtype="https://schema.org/Person"><span itemprop="name">David K. Chen</span></span>
-                <div class="course-card__footer">
-                  <span class="course-card__price" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                    <meta itemprop="price" content="49">
-                    <meta itemprop="priceCurrency" content="USD">
-                    $49
-                  </span>
-                  <a href="course-details.html" class="course-card__button" data-i18n="course.view">View Course</a>
-                </div>
-              </div>
-            </article>
-
-            <!-- Card 6 -->
-            <article class="course-card" itemscope itemtype="https://schema.org/Course">
-              <picture class="course-card__media">
-                <source srcset="https://placehold.co/600x340/12192c/60a5fa.webp?text=Mobile+Architecture" type="image/webp">
-                <img src="https://placehold.co/600x340/12192c/60a5fa.png?text=Mobile+Architecture" alt="Mobile App Architecture" class="course-card__img" itemprop="image" loading="lazy">
-              </picture>
-              <div class="course-card__body">
-                <span class="course-card__tag" data-i18n="level.beginner">BEGINNER</span>
-                <h2 class="course-card__title" itemprop="name" data-i18n="course6.title">Mobile App Architecture</h2>
-                <p class="course-card__description" itemprop="description" data-i18n="course6.desc">Build native-performing cross-platform applications using...</p>
-                <span class="u-sr-only" itemprop="provider" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Sofia Alvarez</span></span>
-                <div class="course-card__footer">
-                  <span class="course-card__price" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                    <meta itemprop="price" content="49">
-                    <meta itemprop="priceCurrency" content="USD">
-                    $49
-                  </span>
-                  <a href="course-details.html" class="course-card__button" data-i18n="course.view">View Course</a>
-                </div>
-              </div>
-            </article>
-          </div>
+          <div id="catalog-toast" class="catalog__toast" role="status" aria-live="polite" hidden></div>
+          <div class="catalog__grid" id="catalog-grid"></div>
+          <div class="catalog__pagination" id="catalog-pagination"></div>
         </section>
       </div>
     </div>
@@ -262,6 +153,6 @@
       </ul>
     </nav>
   </div>
-</footer>
+</footer>
 </body>
 </html>
